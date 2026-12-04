@@ -1,8 +1,8 @@
 class Alleyuup < Formula
   desc "Safe unattended macOS upgrades plus a per-machine dotfiles manager"
   homepage "https://github.com/ryanpcmcquen/alleyuup"
-  url "https://github.com/ryanpcmcquen/alleyuup/archive/refs/tags/v1.6.3.tar.gz"
-  sha256 "f338eb4dc7d2c6e07d5e8f8962b0bbcc6d23b672e6df650d12145eb28c2aff20"
+  url "https://github.com/ryanpcmcquen/alleyuup/archive/refs/tags/v1.6.4.tar.gz"
+  sha256 "51fe7b5a60d1d2b732ce1ceffde00786b02b16474176c69f77f2e1c43e2899fd"
   license "ISC"
   head "https://github.com/ryanpcmcquen/alleyuup.git", branch: "main"
 
