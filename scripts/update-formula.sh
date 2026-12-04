@@ -28,8 +28,13 @@ update_formula() {
 update_formula ryanpcmcquen/flint Formula/flint-ai.rb
 update_formula ryanpcmcquen/alleyuup Formula/alleyuup.rb
 
+git add Formula
+if git diff --cached --quiet; then
+    echo "formulas already up to date"
+    exit 0
+fi
+
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add Formula
 git commit -m "Update formulas"
 git push
