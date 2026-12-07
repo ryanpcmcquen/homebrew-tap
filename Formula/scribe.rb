@@ -8,7 +8,11 @@ class Scribe < Formula
   depends_on "node"
 
   def install
-    libexec.install "package"
+    package_root = buildpath/"package"
+    package_root = buildpath unless package_root.directory?
+    package_dir = libexec/"package"
+    package_dir.mkpath
+    package_dir.install Dir[(package_root/"*").to_s]
     (bin/"scribe").write_env_script libexec/"package"/"dist"/"cli.js", {}
   end
 
