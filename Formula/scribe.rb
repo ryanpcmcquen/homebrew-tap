@@ -9,7 +9,7 @@ class Scribe < Formula
 
   def install
     libexec.install "package"
-    (bin/"scribe").write_env_script libexec/"package"/"dist"/"cli.js"
+    (bin/"scribe").write_env_script libexec/"package"/"dist"/"cli.js", {}
   end
 
   test do
