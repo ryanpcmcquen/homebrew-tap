@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - "Formula/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "Formula/**"
+  workflow_dispatch:
+
+jobs:
+  formulas:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tap local checkout
+        run: brew tap ryanpcmcquen/tap "$GITHUB_WORKSPACE"
+
+      - name: Audit
+        run: |
+          brew audit --strict ryanpcmcquen/tap/alleyuup
+          brew audit --strict ryanpcmcquen/tap/flint-ai
+
+      - name: Style
+        run: |
+          brew style ryanpcmcquen/tap/alleyuup
+          brew style ryanpcmcquen/tap/flint-ai
+
+      - name: Install and test
+        run: |
+          brew install --build-from-source ryanpcmcquen/tap/alleyuup
+          brew test ryanpcmcquen/tap/alleyuup
