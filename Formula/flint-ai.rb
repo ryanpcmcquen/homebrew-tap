@@ -1,8 +1,8 @@
 class FlintAi < Formula
   desc "Morning standup brief and AI session manager"
   homepage "https://github.com/ryanpcmcquen/flint"
-  url "https://github.com/ryanpcmcquen/flint/archive/refs/tags/0.7.3.tar.gz"
-  sha256 "48e9b947a1296dacc97f253dc8110c54e7aa008a3e5d7f58196bd48254503154"
+  url "https://github.com/ryanpcmcquen/flint/archive/refs/tags/0.7.4.tar.gz"
+  sha256 "5bea5691c9cf57818fdc90d54cc2bb223ba4e37692a28a4d5857fde36161e056"
   license "ISC"
   head "https://github.com/ryanpcmcquen/flint.git", branch: "main"
 
