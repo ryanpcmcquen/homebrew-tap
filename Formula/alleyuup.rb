@@ -33,6 +33,6 @@ class Alleyuup < Formula
     assert_match "(Homebrew)", shell_output("#{bin}/alleyuup --version")
     assert_match "dots v#{version}", shell_output("#{bin}/dots --version")
     assert_match "(Homebrew)", shell_output("#{bin}/dots --version")
-    assert_match "Managed by Homebrew", shell_output("#{bin}/alleyuup --check")
+    assert_match "Homebrew reports the latest version", shell_output("#{bin}/alleyuup --check")
   end
 end
