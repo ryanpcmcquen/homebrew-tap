@@ -1,8 +1,8 @@
 class Scribe < Formula
   desc "Markdown knowledge base companion for AI-assisted software work"
   homepage "https://github.com/ryanpcmcquen/scribe"
-  url "https://github.com/ryanpcmcquen/scribe/releases/download/0.7.1/scribe-0.7.1.tgz"
-  sha256 "7c3b643e3ef3c485e673a26fa267f33e3654d86c0c14b1087e5278e7e6294a9d"
+  url "https://github.com/ryanpcmcquen/scribe/releases/download/0.8.0/scribe-0.8.0.tgz"
+  sha256 "76e2d28b44d068c77cdbf7c070ba25d4dc22b76e67bcc35cffc8d3027d585e39"
   license "MIT"
 
   depends_on "node"
