@@ -1,8 +1,8 @@
 class Alleyuup < Formula
   desc "Safe unattended macOS upgrades plus a per-machine dotfiles manager"
   homepage "https://github.com/ryanpcmcquen/alleyuup"
-  url "https://github.com/ryanpcmcquen/alleyuup/archive/refs/tags/v1.6.5.tar.gz"
-  sha256 "1fc65284b580de9be7bccfc2403dd764532f3b00663e1d80e34f1abd76fcf782"
+  url "https://github.com/ryanpcmcquen/alleyuup/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "49a1ffb6e34c70df923a1893b859e6517dbb1f7b4523c7418181b8a2157b3fdc"
   license "ISC"
   head "https://github.com/ryanpcmcquen/alleyuup.git", branch: "main"
 
@@ -17,14 +17,22 @@ class Alleyuup < Formula
       alleyuup is managed by Homebrew; update it with:
         brew upgrade alleyuup
 
-      To connect this machine's config Gist, then link your configs:
+      Connect this machine's private config Gist, then link your configs:
         dots repo
         dots link
+
+      `dots schedule install` configures the optional weekly background run.
+
+      Upgrade this formula with `brew upgrade alleyuup`. The script detects
+      Homebrew management and does not self-update its Cellar copy.
     EOS
   end
 
   test do
     assert_match "alleyuup v#{version}", shell_output("#{bin}/alleyuup --version")
+    assert_match "(Homebrew)", shell_output("#{bin}/alleyuup --version")
     assert_match "dots v#{version}", shell_output("#{bin}/dots --version")
+    assert_match "(Homebrew)", shell_output("#{bin}/dots --version")
+    assert_match "Managed by Homebrew", shell_output("#{bin}/alleyuup --check")
   end
 end
